@@ -24,6 +24,7 @@ function show() {
 }
 
 async function change(newValues) {
+  const focused = document.activeElement;
   enabledBox.disabled = pauseButton.disabled = true;
   errorText.hidden = true;
   try {
@@ -36,6 +37,7 @@ async function change(newValues) {
     errorText.hidden = false;
   }
   show();
+  focused.focus(); // disabling a button drops keyboard focus, so put it back
 }
 
 enabledBox.addEventListener("change", () => change({ enabled: enabledBox.checked }));

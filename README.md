@@ -1,6 +1,6 @@
 # Ad Blocker
 
-A small ad blocker for Firefox. It blocks requests to known ad, tracker and pop-up domains and hides the empty boxes they leave behind. It collects no data.
+A small ad blocker for Firefox. It blocks requests to known ad, tracker and pop-up domains and hides the empty boxes they leave behind. It collects no data (see the [privacy policy](PRIVACY.md)).
 
 I built this project to learn how browser extensions work. I used Claude (AI) to help me write and fix the code.
 
