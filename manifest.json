@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "My Ad Blocker",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A small ad blocker I built myself.",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "permissions": ["declarativeNetRequest", "scripting", "storage", "activeTab"],

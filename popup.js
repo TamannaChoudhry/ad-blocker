@@ -12,15 +12,21 @@ function siteFromUrl(url) {
   return new URL(url).hostname.replace(/^www\./, "");
 }
 
+// Pausing "poki.com" also pauses "games.poki.com".
+function pausesThisSite(name) {
+  return site === name || Boolean(site?.endsWith(`.${name}`));
+}
+
 function show() {
-  const paused = settings.pausedSites.includes(site);
+  const pausedName = settings.pausedSites.find(pausesThisSite);
+  const paused = Boolean(pausedName);
   enabledBox.checked = settings.enabled;
   enabledBox.disabled = false;
   pauseButton.disabled = !site || !settings.enabled;
   pauseButton.textContent = paused ? "Block ads on this site again" : "Pause on this site";
   if (!site) siteText.textContent = "This page is not a website.";
   else if (!settings.enabled) siteText.textContent = "Blocking is off everywhere.";
-  else siteText.textContent = paused ? `Paused on ${site}` : `Blocking ads on ${site}`;
+  else siteText.textContent = paused ? `Paused on ${pausedName}` : `Blocking ads on ${site}`;
 }
 
 async function change(newValues) {
@@ -43,7 +49,7 @@ async function change(newValues) {
 enabledBox.addEventListener("change", () => change({ enabled: enabledBox.checked }));
 
 pauseButton.addEventListener("click", () => {
-  const others = settings.pausedSites.filter((name) => name !== site);
+  const others = settings.pausedSites.filter((name) => !pausesThisSite(name));
   const paused = others.length !== settings.pausedSites.length;
   change({ pausedSites: paused ? others : [...others, site] });
 });
