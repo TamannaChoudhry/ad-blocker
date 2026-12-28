@@ -37,7 +37,7 @@ async function change(newValues) {
     const next = { ...settings, ...newValues };
     await saveSettings(next);
     settings = next;
-    if (site) await browser.tabs.reload(tab.id);
+    if (site) await chrome.tabs.reload(tab.id);
   } catch (error) {
     errorText.textContent = `Could not save: ${error.message}`;
     errorText.hidden = false;
@@ -56,7 +56,7 @@ pauseButton.addEventListener("click", () => {
 
 async function start() {
   settings = await loadSettings();
-  [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   site = siteFromUrl(tab?.url);
   show();
 }

@@ -1,19 +1,21 @@
 # Ad Blocker
 
-A small ad blocker for Firefox. It blocks requests to known ad, tracker and pop-up domains and hides the empty boxes they leave behind. It collects no data (see the [privacy policy](PRIVACY.md)).
+A small ad blocker for Chrome. It blocks requests to known ad, tracker and pop-up domains and hides the empty boxes they leave behind. It collects no data (see the [privacy policy](PRIVACY.md)).
 
 I built this project to learn how browser extensions work. I used Claude (AI) to help me write and fix the code.
 
-## Try it
+## Install it
 
-1. Open `about:debugging#/runtime/this-firefox` in Firefox 140 or newer.
-2. Click **Load Temporary Add-on** and choose `manifest.json`.
+1. On GitHub, click **Code** > **Download ZIP** and unpack it.
+2. Open `chrome://extensions` in Chrome 123 or newer.
+3. Turn on **Developer mode** in the top right corner.
+4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
 
-Firefox removes temporary add-ons when it restarts. To keep it installed, it has to be signed at [addons.mozilla.org](https://addons.mozilla.org/developers/).
+Keep the folder: Chrome loads the extension from there each time it starts.
 
 ## Use it
 
-Click the shield icon in the toolbar to turn blocking on or off, or to pause it on the current site if something looks broken.
+Click the puzzle icon in the toolbar and pin My Ad Blocker. Then click the shield icon to turn blocking on or off, or to pause it on the current site if something looks broken.
 
 ## Files
 
@@ -25,10 +27,11 @@ Click the shield icon in the toolbar to turn blocking on or off, or to pause it 
 | `settings.js` | Saves and applies the settings |
 | `background.js` | Applies the settings after an install or update |
 | `popup.html`, `popup.css`, `popup.js` | The toolbar menu |
+| `icons/` | The shield icon in four sizes |
 
 ## Block another domain
 
-Add it to `requestDomains` in `rules/ads.json`, then click **Reload** in `about:debugging`. Rule 1 is for ads inside pages. Rule 2 is for pop-ups and also stops new tabs from opening those domains.
+Add it to `requestDomains` in `rules/ads.json`, then click the reload arrow on the extension in `chrome://extensions`. Rule 1 is for ads inside pages. Rule 2 is for pop-ups and also stops new tabs from opening those domains.
 
 ## Limits
 
