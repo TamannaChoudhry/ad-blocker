@@ -1,0 +1,13 @@
+/* Hides the empty boxes that blocked ads leave behind.
+   Only exact ad names: something broad like [class*="ad"] would also hide "header". */
+ins.adsbygoogle,
+[id^="google_ads_iframe"],
+[id^="div-gpt-ad"],
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+.OUTBRAIN,
+.trc_rbox_container,
+[id^="taboola-"],
+.mv-ad-box {
+  display: none !important;
+}

@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  width: 230px;
+  margin: 0;
+  padding: 16px;
+  font: 14px system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#enabled {
+  width: 20px;
+  height: 20px;
+  accent-color: #16794c;
+}
+
+#site {
+  margin: 12px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+button {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+}
+
+#error {
+  margin: 10px 0 0;
+  color: light-dark(#b3261e, #ff8a80);
+}
