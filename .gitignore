@@ -1,1 +1,3 @@
 *.zip
+# Created by Chrome when it loads the extension
+_metadata/
