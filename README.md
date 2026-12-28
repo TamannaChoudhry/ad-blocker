@@ -33,3 +33,9 @@ Add it to `requestDomains` in `rules/ads.json`, then click **Reload** in `about:
 ## Limits
 
 It does not reliably block YouTube ads or ads served from a website's own domain.
+
+## About this project
+
+This is a free hobby project, shared for learning and inspiration. It comes with no guarantee.
+
+Licensed under the [MIT License](LICENSE).
